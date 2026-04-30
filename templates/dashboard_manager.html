@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Manager Dashboard</h2>
+<p>Welcome back, {{ user.full_name or user.username }}.</p>
+<div class="mb-3">
+  <a href="{{ url_for('view_bookings') }}" class="btn btn-secondary">View All Bookings</a>
+  <a href="{{ url_for('contacts') }}" class="btn btn-info">View Staff Contacts</a>
+</div>
+<h3>Team Members</h3>
+<ul class="list-group mb-3">
+  {% for employee in employees %}
+    <li class="list-group-item">{{ employee.full_name or employee.username }} ({{ employee.username }})</li>
+  {% endfor %}
+</ul>
+<h3>Recent Bookings</h3>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Customer</th>
+      <th>Section</th>
+      <th>Date</th>
+      <th>Tickets</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for booking in bookings[:10] %}
+      <tr>
+        <td>{{ booking.id }}</td>
+        <td>{{ booking.full_name or booking.username }}</td>
+        <td>{{ booking.museum_section }}</td>
+        <td>{{ booking.visit_date }}</td>
+        <td>{{ booking.tickets }}</td>
+        <td>{{ booking.status }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

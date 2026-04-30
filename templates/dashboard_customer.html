@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Customer Dashboard</h2>
+<p>Welcome, {{ user.full_name or user.username }}.</p>
+<div class="mb-3">
+  <a href="{{ url_for('book_ticket') }}" class="btn btn-success">Book a Ticket</a>
+  <a href="{{ url_for('view_bookings') }}" class="btn btn-secondary">My Bookings</a>
+</div>
+<div class="card">
+  <div class="card-body">
+    <h5 class="card-title">About the Experience</h5>
+    <p class="card-text">Book museum tickets easily, view your booking status, and contact museum staff when needed.</p>
+  </div>
+</div>
+{% endblock %}

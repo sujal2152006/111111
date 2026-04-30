@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Employee Dashboard</h2>
+<p>Hello, {{ user.full_name or user.username }}.</p>
+<div class="mb-3">
+  <a href="{{ url_for('view_bookings') }}" class="btn btn-secondary">View All Bookings</a>
+  <a href="{{ url_for('contacts') }}" class="btn btn-info">Staff Contacts</a>
+</div>
+<h3>Recent Bookings</h3>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Customer</th>
+      <th>Section</th>
+      <th>Visit Date</th>
+      <th>Tickets</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for booking in bookings[:8] %}
+      <tr>
+        <td>{{ booking.id }}</td>
+        <td>{{ booking.full_name or booking.username }}</td>
+        <td>{{ booking.museum_section }}</td>
+        <td>{{ booking.visit_date }}</td>
+        <td>{{ booking.tickets }}</td>
+        <td>{{ booking.status }}</td>
+        <td>
+          {% if booking.status == 'Pending' %}
+            <form method="post" action="{{ url_for('confirm_booking', booking_id=booking.id) }}">
+              <button class="btn btn-sm btn-success">Confirm</button>
+            </form>
+          {% else %}
+            <span class="text-muted">No action</span>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

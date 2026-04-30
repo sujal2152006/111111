@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Bookings</h2>
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Customer</th>
+      <th>Section</th>
+      <th>Visit Date</th>
+      <th>Tickets</th>
+      <th>Status</th>
+      <th>Comment</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for booking in bookings %}
+      <tr>
+        <td>{{ booking.id }}</td>
+        <td>{{ booking.full_name or booking.username if booking.username is defined else '' }}</td>
+        <td>{{ booking.museum_section }}</td>
+        <td>{{ booking.visit_date }}</td>
+        <td>{{ booking.tickets }}</td>
+        <td>{{ booking.status }}</td>
+        <td>{{ booking.employee_comment or '-' }}</td>
+      </tr>
+    {% else %}
+      <tr>
+        <td colspan="7" class="text-center">No bookings found.</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

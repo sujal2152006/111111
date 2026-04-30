@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Book a Museum Ticket</h2>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Museum Section</label>
+    <select class="form-select" name="museum_section" required>
+      <option value="Ancient Art">Ancient Art</option>
+      <option value="Modern Art">Modern Art</option>
+      <option value="Science Exhibit">Science Exhibit</option>
+      <option value="History Hall">History Hall</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Visit Date</label>
+    <input type="date" class="form-control" name="visit_date" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Number of Tickets</label>
+    <input type="number" class="form-control" name="tickets" value="1" min="1" required>
+  </div>
+  <button type="submit" class="btn btn-primary">Submit Booking</button>
+  <a href="{{ url_for('dashboard') }}" class="btn btn-link">Back to Dashboard</a>
+</form>
+{% endblock %}

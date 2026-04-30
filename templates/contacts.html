@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Contact Staff</h2>
+<p>Here are the museum employees and managers you can contact for help.</p>
+<div class="row">
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-header">Employees</div>
+      <ul class="list-group list-group-flush">
+        {% for employee in employees %}
+          <li class="list-group-item">{{ employee.full_name or employee.username }} - {{ employee.username }}</li>
+        {% else %}
+          <li class="list-group-item">No employees found.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-header">Managers</div>
+      <ul class="list-group list-group-flush">
+        {% for manager in managers %}
+          <li class="list-group-item">{{ manager.full_name or manager.username }} - {{ manager.username }}</li>
+        {% else %}
+          <li class="list-group-item">No managers found.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
